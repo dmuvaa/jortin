@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "blog:publish": "sanity exec sanity/publish-blog.ts --with-user-token --"
   },
   "keywords": [],
   "author": "",

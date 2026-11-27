@@ -34,7 +34,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost(slug);
   if (!post) return {};
 
+  // A custom SEO title is used exactly as written; otherwise the site template adds "| Jortin Limited".
   const title = post.seoTitle || post.title;
+  const pageTitle = post.seoTitle ? { absolute: post.seoTitle } : post.title;
   const description = post.seoDescription || post.excerpt || undefined;
   const url = `${SITE_URL}/blog/${post.slug}`;
   const image = post.mainImage?.asset
@@ -42,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : '/images/house-complete.jpg';
 
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: { canonical: url },
     openGraph: {

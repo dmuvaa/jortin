@@ -1,24 +1,13 @@
-<!--
-==========================================================
-FILL THESE STUDIO FIELDS BY HAND
-==========================================================
-Title:            Building a House in Kenya: A Step-by-Step Guide from Land to Handover
-Slug:             building-a-house-in-kenya-step-by-step
-Category:         Building & Construction
-Author:           Jortin Limited
-Excerpt (≤200):   From land searches and approvals to foundations, roofing and handover: the stages, budget split and checks that keep a Kenyan building project on track.
-SEO title:        How to Build a House in Kenya: Step-by-Step Guide | Jortin
-SEO description:  A practical guide to building a house in Kenya: land checks, county approvals, NCA registration, construction stages, how the budget splits and how to avoid costly mistakes.
-Cover image:      a clear photo of one of your completed houses (add alt text)
-
-==========================================================
-BODY: copy everything BELOW the line "PASTE FROM HERE" and
-paste it into the empty Body field. Because it contains
-tables, the Studio converts headings, lists, links and
-tables automatically.
-==========================================================
-PASTE FROM HERE
--->
+---
+title: "Building a House in Kenya: A Step-by-Step Guide from Land to Handover"
+slug: building-a-house-in-kenya-step-by-step-guide
+category: building
+excerpt: "From land searches and approvals to foundations, roofing and handover: the stages, budget split and checks that keep a Kenyan building project on track."
+publishedAt: 2026-11-27T14:07:29Z
+author: Jortin Limited
+seoTitle: "How to Build a House in Kenya: Step-by-Step Guide | Jortin"
+seoDescription: "A practical guide to building a house in Kenya: land checks, county approvals, NCA registration, construction stages, how the budget splits and how to avoid costly mistakes."
+---
 
 Building your own home is one of the biggest investments most Kenyan families will ever make. Done well, it gives you a solid, safe house that is worth more than it cost. Done badly, it ends in stalled walls, cracked floors and money that runs out halfway through.
 
