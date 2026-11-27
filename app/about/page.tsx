@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   title: { absolute: 'About Us | Kenyan-Owned Construction Firm | Jortin' },
   description: 'Jortin Limited is a fully Kenyan-owned, engineering-led construction company in Ongata Rongai, Kajiado County. Our vision, mission and values.',
   alternates: {
-    canonical: 'https://www.jortinlimited.co.ke/about',
+    canonical: 'https://jortin.co.ke/about',
   },
   openGraph: {
     title: 'About Jortin Limited | Kenyan-Owned Construction Company',
     description: 'Engineering-led construction from Ongata Rongai, serving government, NGOs, development partners and private clients across Kenya.',
-    url: 'https://www.jortinlimited.co.ke/about',
+    url: 'https://jortin.co.ke/about',
     images: ['/images/hero-about-bg.jpg'],
   },
 };

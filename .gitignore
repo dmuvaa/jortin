@@ -14,3 +14,7 @@ audit-shots/
 *.tgz
 
 
+
+# env files
+.env*
+!.env.example

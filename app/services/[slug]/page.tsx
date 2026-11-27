@@ -170,11 +170,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: detail.metaTitle },
     description: detail.description,
-    alternates: { canonical: `https://www.jortinlimited.co.ke/services/${service.slug}` },
+    alternates: { canonical: `https://jortin.co.ke/services/${service.slug}` },
     openGraph: {
       title: detail.metaTitle,
       description: detail.description,
-      url: `https://www.jortinlimited.co.ke/services/${service.slug}`,
+      url: `https://jortin.co.ke/services/${service.slug}`,
       images: [service.image.src],
     },
   };

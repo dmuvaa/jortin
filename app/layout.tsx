@@ -3,10 +3,11 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
+import SiteChrome from '@/components/SiteChrome';
 import { generalContractorSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.jortinlimited.co.ke'),
+  metadataBase: new URL('https://jortin.co.ke'),
   title: {
     default: 'Construction Company in Kenya | Jortin Limited',
     template: '%s | Jortin Limited',
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_KE',
-    url: 'https://www.jortinlimited.co.ke',
+    url: 'https://jortin.co.ke',
     siteName: 'Jortin Limited',
     title: 'Jortin Limited',
     description: 'Construction company in Ongata Rongai for roads, water, buildings and structural works.',
@@ -73,19 +74,12 @@ export default function RootLayout({
         />
       </head>
       <body className="flex flex-col min-h-screen">
-        {/* Accessibility Skip Link */}
-        <a href="#main-content" className="skip-link visually-hidden">
-          Skip to main content
-        </a>
-
-        <Navbar />
-
-        <main id="main-content" className="flex-grow">
+        <SiteChrome
+          header={<Navbar />}
+          footer={<><Footer /><FloatingWhatsApp /></>}
+        >
           {children}
-        </main>
-
-        <Footer />
-        <FloatingWhatsApp />
+        </SiteChrome>
       </body>
     </html>
   );

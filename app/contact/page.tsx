@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title: { absolute: 'Request a Construction Quote | Jortin Ongata Rongai' },
   description: 'Request a quote from Jortin Limited, Ongata Business Centre, Magadi Road, Ongata Rongai. Call 0722 902 688 or email jortinlimited@gmail.com.',
   alternates: {
-    canonical: 'https://www.jortinlimited.co.ke/contact',
+    canonical: 'https://jortin.co.ke/contact',
   },
   openGraph: {
     title: 'Contact Jortin Limited | Request a Construction Quote',
     description: 'Call, email, WhatsApp or visit us on Magadi Road, Ongata Rongai. Share your brief and get clear next steps from our engineers.',
-    url: 'https://www.jortinlimited.co.ke/contact',
+    url: 'https://jortin.co.ke/contact',
     images: ['/images/hero-home-bg.jpg'],
   },
 };

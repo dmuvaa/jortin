@@ -5,8 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/not-found'],
+      disallow: ['/not-found', '/studio', '/api/'],
     },
-    sitemap: 'https://www.jortinlimited.co.ke/sitemap.xml',
+    sitemap: 'https://jortin.co.ke/sitemap.xml',
   };
 }

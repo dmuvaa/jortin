@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: { absolute: 'Construction Services in Kenya: Roads, Water | Jortin' },
   description: 'Consultancy, structural and civil works, building, road works, water and sanitation, MEP and project management. One accountable contractor in Kenya.',
   alternates: {
-    canonical: 'https://www.jortinlimited.co.ke/services',
+    canonical: 'https://jortin.co.ke/services',
   },
   openGraph: {
     title: 'Construction Services in Kenya | Jortin Limited',
     description: 'Nine integrated service lines: design, structural works, building, roads, water, MEP, project management, procurement and consulting.',
-    url: 'https://www.jortinlimited.co.ke/services',
+    url: 'https://jortin.co.ke/services',
     images: ['/images/consultancy-design.jpg'],
   },
 };

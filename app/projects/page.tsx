@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title: { absolute: 'Construction Projects in Kenya | Jortin Limited' },
   description: 'Explore the building, road, water and structural work Jortin Limited delivers for government, NGO and private clients across Kenya.',
   alternates: {
-    canonical: 'https://www.jortinlimited.co.ke/projects',
+    canonical: 'https://jortin.co.ke/projects',
   },
   openGraph: {
     title: 'Our Work | Building, Roads, Water and Structural Projects',
     description: 'See the scope and standard of work Jortin Limited delivers across building, roads, water and structural engineering in Kenya.',
-    url: 'https://www.jortinlimited.co.ke/projects',
+    url: 'https://jortin.co.ke/projects',
     images: ['/images/projects/project-building.jpg'],
   },
 };

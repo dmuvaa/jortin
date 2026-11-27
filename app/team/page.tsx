@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   title: 'Meet Our Directors | Civil & Structural Engineering',
   description: 'Meet the directors of Jortin Limited: Karithi John, Managing Director, and Eng. Martin Mutuma, Civil and Structural Engineer. 30+ years combined.',
   alternates: {
-    canonical: 'https://www.jortinlimited.co.ke/team',
+    canonical: 'https://jortin.co.ke/team',
   },
   openGraph: {
     title: 'Meet the Directors of Jortin Limited',
     description: 'Strategic leadership and engineering expertise, with over 30 years of combined experience in Kenyan construction and project delivery.',
-    url: 'https://www.jortinlimited.co.ke/team',
+    url: 'https://jortin.co.ke/team',
     images: ['/images/workers-ppe.jpg'],
   },
 };

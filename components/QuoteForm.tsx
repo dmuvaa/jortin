@@ -1,13 +1,17 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useActionState, startTransition } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { CheckCircle2, AlertCircle, ArrowRight, MessageSquare } from 'lucide-react';
+import { CheckCircle2, AlertCircle, ArrowRight, MessageSquare, Loader2 } from 'lucide-react';
+import { sendQuoteRequest, type ContactState } from '@/app/contact/actions';
+
+const initialState: ContactState = { status: 'idle' };
 
 export default function QuoteForm() {
   const searchParams = useSearchParams();
-  const [submitted, setSubmitted] = useState(false);
-  const [waLink, setWaLink] = useState('');
+  const [state, formAction, pending] = useActionState(sendQuoteRequest, initialState);
+  const [dismissed, setDismissed] = useState(false);
+  const [startedAt, setStartedAt] = useState(0);
   const [service, setService] = useState('');
   const [more, setMore] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
@@ -39,41 +43,37 @@ export default function QuoteForm() {
     }
   }, [searchParams]);
 
+  useEffect(() => {
+    setStartedAt(Date.now());
+  }, []);
+
+  const submitted = state.status === 'success' && !dismissed;
+  const waLink =
+    state.status === 'success' && state.waText
+      ? `https://wa.me/254722902688?text=${encodeURIComponent(state.waText)}`
+      : 'https://wa.me/254722902688';
+
   // Synchronize aria-invalid with :user-invalid state (Modern Web Guidance)
   const syncAria = (el: HTMLElement | null) => {
     if (!el || !(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)) return;
     el.setAttribute('aria-invalid', el.matches(':user-invalid') ? 'true' : 'false');
   };
 
+  // Client-side check before handing off to the server action.
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    // Submitting manually (rather than via the form's action prop) keeps what
+    // the visitor typed if sending fails, instead of React resetting the form.
     e.preventDefault();
     const form = e.currentTarget;
-
     if (!form.checkValidity()) {
-      // Focus first invalid field
+      form.querySelectorAll<HTMLElement>('input, select, textarea').forEach((el) => syncAria(el));
       const firstInvalid = form.querySelector<HTMLElement>(':invalid');
       firstInvalid?.focus();
       return;
     }
-
     const data = new FormData(form);
-    const fullName = data.get('full_name') as string;
-    const org = data.get('organization') as string;
-    const phone = data.get('phone') as string;
-    const email = data.get('email') as string;
-    const sNeeded = data.get('service_needed') as string;
-    const location = data.get('location') as string;
-    const note = data.get('more') as string;
-
-    const message = `Hello Jortin Limited, I submitted a quote request on your website:
-- Name: ${fullName}${org ? ` (${org})` : ''}
-- Service: ${sNeeded}
-- Location: ${location || 'Not specified'}
-- Phone: ${phone}
-- Email: ${email}${note ? `\n- More information: ${note}` : ''}`;
-
-    setWaLink(`https://wa.me/254722902688?text=${encodeURIComponent(message)}`);
-    setSubmitted(true);
+    setDismissed(false);
+    startTransition(() => formAction(data));
   };
 
   return (
@@ -86,7 +86,7 @@ export default function QuoteForm() {
         <div className="p-6 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 space-y-4">
           <div className="flex items-center gap-3 font-bold text-lg text-emerald-900">
             <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
-            <span>Thank you. Your request has reached our team.</span>
+            <span>Thank you. Your request has been sent to our team.</span>
           </div>
           <p className="text-sm text-slate-700 leading-relaxed">
             Our civil and structural engineering team will review your brief and contact you shortly with clear next steps. For immediate assistance or urgent tenders, you can hand over this request directly via WhatsApp:
@@ -104,8 +104,9 @@ export default function QuoteForm() {
             <button
               type="button"
               onClick={() => {
-                setSubmitted(false);
-                formRef.current?.reset();
+                setDismissed(true);
+                setStartedAt(Date.now());
+                setMore('');
               }}
               className="inline-flex items-center justify-center px-4 py-3 rounded-lg border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors"
             >
@@ -115,6 +116,20 @@ export default function QuoteForm() {
         </div>
       ) : (
         <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-5">
+          {state.status === 'error' ? (
+            <div role="alert" className="flex items-start gap-2 p-4 rounded-lg bg-red-50 border border-red-200 text-sm text-red-800">
+              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+              <span>{state.message}</span>
+            </div>
+          ) : null}
+
+          {/* Spam protection: hidden from people, tempting to bots */}
+          <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+            <label htmlFor="website">Website</label>
+            <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
+          <input type="hidden" name="started_at" value={startedAt} />
+
           {/* Full Name */}
           <div className="field">
             <label htmlFor="full-name" className="block text-sm font-semibold text-slate-800 mb-1">
@@ -279,9 +294,23 @@ export default function QuoteForm() {
 
           {/* Submit Button */}
           <div className="pt-4">
-            <button type="submit" className="btn-gold w-full text-base py-3 cursor-pointer">
-              <span>Send My Request</span>
-              <ArrowRight className="w-4 h-4" />
+            <button
+              type="submit"
+              disabled={pending}
+              aria-busy={pending}
+              className="btn-gold w-full text-base py-3 cursor-pointer disabled:opacity-70 disabled:cursor-wait"
+            >
+              {pending ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Sending…</span>
+                </>
+              ) : (
+                <>
+                  <span>Send My Request</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
+              )}
             </button>
           </div>
         </form>

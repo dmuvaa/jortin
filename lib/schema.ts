@@ -3,9 +3,9 @@ export const generalContractorSchema = {
   "@type": "GeneralContractor",
   "name": "Jortin Limited",
   "legalName": "Jortin Limited",
-  "url": "https://www.jortinlimited.co.ke",
-  "logo": "https://www.jortinlimited.co.ke/images/logo.png",
-  "image": "https://www.jortinlimited.co.ke/images/hero-home-bg.jpg",
+  "url": "https://jortin.co.ke",
+  "logo": "https://jortin.co.ke/images/logo.png",
+  "image": "https://jortin.co.ke/images/hero-home-bg.jpg",
   "description": "NCA 8 registered contractor in Ongata Rongai for road works, water works, structural and civil works, building and construction consultancy in Kenya.",
   "address": {
     "@type": "PostalAddress",
@@ -74,15 +74,15 @@ export const generalContractorSchema = {
     "@type": "OfferCatalog",
     "name": "Construction and Engineering Services",
     "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultancy & Design", "url": "https://www.jortinlimited.co.ke/services/consultancy" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Structural & Civil Works", "url": "https://www.jortinlimited.co.ke/services/structural" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Building Construction", "url": "https://www.jortinlimited.co.ke/services/building" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Road Works & Civil Works", "url": "https://www.jortinlimited.co.ke/services/roads" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Water & Sanitation", "url": "https://www.jortinlimited.co.ke/services/water" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Electrical & Mechanical", "url": "https://www.jortinlimited.co.ke/services/electrical" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Project Management & Supervision", "url": "https://www.jortinlimited.co.ke/services/project-management" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Procurement & Maintenance", "url": "https://www.jortinlimited.co.ke/services/procurement" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consulting & Project Management", "url": "https://www.jortinlimited.co.ke/services/consulting" } }
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultancy & Design", "url": "https://jortin.co.ke/services/consultancy" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Structural & Civil Works", "url": "https://jortin.co.ke/services/structural" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Building Construction", "url": "https://jortin.co.ke/services/building" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Road Works & Civil Works", "url": "https://jortin.co.ke/services/roads" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Water & Sanitation", "url": "https://jortin.co.ke/services/water" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Electrical & Mechanical", "url": "https://jortin.co.ke/services/electrical" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Project Management & Supervision", "url": "https://jortin.co.ke/services/project-management" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Procurement & Maintenance", "url": "https://jortin.co.ke/services/procurement" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consulting & Project Management", "url": "https://jortin.co.ke/services/consulting" } }
     ]
   }
 };
@@ -96,7 +96,7 @@ export function getBreadcrumbSchema(pageName: string, pageUrl: string) {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://www.jortinlimited.co.ke/"
+        "item": "https://jortin.co.ke/"
       },
       {
         "@type": "ListItem",
