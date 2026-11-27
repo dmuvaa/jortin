@@ -7,7 +7,19 @@ export type ContactState =
   | { status: 'success'; waText: string }
   | { status: 'error'; message: string };
 
-const CONTACT_TO = process.env.CONTACT_TO_EMAIL || 'martin@jortin.co.ke';
+function emailList(value: string | undefined, fallback: string[]) {
+  const list = (value ?? '').split(',').map((v) => v.trim()).filter(Boolean);
+  return list.length ? list : fallback;
+}
+
+// Primary inbox plus a Gmail backup, so an enquiry still arrives if one mailbox filters it.
+// Both accept comma-separated lists in the env vars.
+const CONTACT_TO = Array.from(
+  new Set([
+    ...emailList(process.env.CONTACT_TO_EMAIL, ['martin@jortin.co.ke']),
+    ...emailList(process.env.CONTACT_BACKUP_EMAIL, ['jortinlimited@gmail.com']),
+  ]),
+);
 const CONTACT_FROM = process.env.CONTACT_FROM_EMAIL || 'Jortin Website <website@jortin.co.ke>';
 
 const LIMITS = {
@@ -121,9 +133,9 @@ export async function sendQuoteRequest(_prev: ContactState, data: FormData): Pro
 
   try {
     const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
+    const { data: sent, error } = await resend.emails.send({
       from: CONTACT_FROM,
-      to: [CONTACT_TO],
+      to: CONTACT_TO,
       replyTo: values.email,
       subject: `Quote request: ${values.service} – ${values.fullName}`,
       html,
@@ -136,6 +148,7 @@ export async function sendQuoteRequest(_prev: ContactState, data: FormData): Pro
         message: 'We could not send your request right now. Please try again or call 0722 902 688.',
       };
     }
+    console.info('[contact] Sent via Resend', { id: sent?.id, to: CONTACT_TO });
   } catch (err) {
     console.error('[contact] Failed to send', err);
     return {
