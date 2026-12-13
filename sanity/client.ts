@@ -5,7 +5,9 @@ export const client = createClient({
   projectId: projectId || 'missing',
   dataset,
   apiVersion,
-  useCdn: true,
+  // Next.js already caches each query for 60s. Sanity's CDN would add a second cache that
+  // can keep serving an old `publishedAt <= now()` result, so scheduled posts appear late.
+  useCdn: false,
 });
 
 const REVALIDATE_SECONDS = 60;
