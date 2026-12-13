@@ -51,7 +51,7 @@ Building without approval risks fines, stop orders and, in the worst case, demol
 | Approval | Who issues it | What it covers |
 | --- | --- | --- |
 | Building plan approval | Your county government | Architectural and structural drawings, land use, plot coverage |
-| Project registration | National Construction Authority (NCA) | Registers the project and the contractor; larger projects pay a construction levy |
+| Project registration | National Construction Authority (NCA) | Registers the project and confirms that the contractor is licensed for it |
 | Environmental approval | NEMA | Required for some projects, depending on size, use and location |
 | Water and borehole permits | Water Resources Authority (WRA) and NEMA | Needed if you drill a borehole |
 | Occupation certificate | Your county government | Issued after final inspection, confirming the building is fit to live in |
